@@ -10,12 +10,12 @@ const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 app.use(express.json());
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('✅ MongoDB Connected'))
-  .catch((err) => {
-    console.error('❌ DB Error:', err.message);
-    process.exit(1);
-  });
+
+mongoose.connect(process.env.MONGO_URI, {
+    family: 4 // Yeh error ko bypass karne ke liye IPv4 force karega
+})
+.then(() => console.log('Fashion Hub Database Connected Successfully! 🛒'))
+.catch((err) => console.log('Database Connection Error:', err));
 
 const Product = require('./models/Product');
 const User = require('./models/User');
