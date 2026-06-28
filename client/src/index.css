@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;600;700;900&display=swap');
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Roboto', sans-serif; background: #fdf5e6; color: #333; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-sienna text-white font-bold px-6 py-2.5 rounded-lg transition-all duration-300 hover:bg-red-600 inline-block cursor-pointer;
+  }
+  .btn-indigo {
+    @apply bg-indigo text-white font-bold px-6 py-2.5 rounded-lg transition-all duration-300 hover:bg-indigo-light inline-block cursor-pointer;
+  }
+  .btn-outline {
+    @apply border-2 border-sienna text-sienna font-bold px-6 py-2.5 rounded-lg transition-all duration-300 hover:bg-sienna hover:text-white cursor-pointer;
+  }
+}
